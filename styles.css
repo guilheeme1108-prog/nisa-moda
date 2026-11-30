@@ -1197,6 +1197,185 @@ ul {
     transform: translateX(-50%) translateY(0);
 }
 
+/* ================= SOBRE NÓS ================= */
+.sobre-nos {
+    background-color: #FFFFFF;
+    padding: 6rem 8%;
+    border-top: 1px solid rgba(169, 154, 142, 0.15);
+}
+
+.sobre-nos-container {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 5rem;
+    align-items: start;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.sobre-nos-image-wrapper {
+    position: sticky;
+    top: 100px;
+    background-color: var(--bg-sec);
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+.sobre-nos-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 60%;
+    border-radius: 4px;
+    display: block;
+}
+
+.sobre-nos-badge {
+    text-align: center;
+    padding: 1.1rem 0 0.5rem 0;
+}
+
+.sobre-nos-badge span {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.sobre-nos-badge small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--details);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+}
+
+.sobre-nos-header {
+    text-align: left;
+    margin-bottom: 1.8rem;
+}
+
+.sobre-nos-header .section-title-script {
+    display: block;
+    font-size: 2.2rem;
+    margin-bottom: -0.8rem;
+}
+
+.sobre-nos-lead {
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.sobre-nos-text {
+    font-size: 0.95rem;
+    color: #4A4A4A;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+}
+
+.sobre-nos-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 2rem 0;
+}
+
+.sobre-card {
+    background-color: var(--bg-main);
+    border: 1px solid rgba(169, 154, 142, 0.25);
+    padding: 1.5rem;
+    border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sobre-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.sobre-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--highlight);
+}
+
+.sobre-card-header h4 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.sobre-card p {
+    font-size: 0.88rem;
+    color: #555555;
+    line-height: 1.65;
+}
+
+.sobre-nos-pilares {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 2rem 0;
+    background-color: var(--bg-sec);
+    padding: 1.5rem 1.8rem;
+    border-radius: 6px;
+}
+
+.pilar-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.pilar-icon {
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.pilar-info strong {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    margin-right: 0.3rem;
+}
+
+.pilar-info span {
+    font-size: 0.88rem;
+    color: #4A4A4A;
+    line-height: 1.5;
+}
+
+.sobre-nos-destaque {
+    margin-top: 2rem;
+    border-left: 3px solid var(--highlight);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+}
+
+.destaque-boas-vindas {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 0.4rem;
+}
+
+.destaque-frase {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #555555;
+    line-height: 1.6;
+}
+
 /* ================= FOOTER ================= */
 .footer {
     width: 100%;
@@ -1229,6 +1408,14 @@ ul {
     font-size: 0.8rem;
     font-weight: 300;
     letter-spacing: 1px;
+}
+a.footer-item {
+    color: var(--btn-text);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+a.footer-item:hover {
+    color: var(--highlight);
 }
 .footer-item i {
     font-size: 1.2rem;
@@ -1339,6 +1526,21 @@ ul {
     }
     .product-price {
         font-size: 1rem;
+    }
+    .sobre-nos {
+        padding: 4rem 6%;
+    }
+    .sobre-nos-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .sobre-nos-image-wrapper {
+        position: static;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+    .sobre-nos-cards {
+        grid-template-columns: 1fr;
     }
     .modal-content {
         grid-template-columns: 1fr;

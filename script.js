@@ -1008,13 +1008,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Botão de Finalizar Pedido (preparado para futura integração com número do WhatsApp)
+    // Botão de Finalizar Pedido via WhatsApp
     document.getElementById('checkout-btn')?.addEventListener('click', () => {
+        if (!cart || cart.length === 0) {
+            showToast('Sua sacola está vazia!');
+            return;
+        }
+
         const nameInput = document.getElementById('customer-name');
         const customerName = nameInput?.value.trim() || 'Cliente';
         const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
-        showToast(`Pedido de ${customerName} (${formatCurrency(total)}) pronto! Assim que definir o WhatsApp da loja, ativaremos o envio direto.`);
+        const itemsList = cart.map(item => {
+            return `• ${item.qty}x ${item.name} (${item.color}, Tam: ${item.size}) - ${formatCurrency(item.price * item.qty)}`;
+        }).join('\n');
+
+        const message = `Olá, Nisa Moda Fitness! 🤍\n` +
+            `Gostaria de finalizar meu pedido pelo site:\n\n` +
+            `🛍️ *ITENS DO PEDIDO:*\n${itemsList}\n\n` +
+            `💰 *Total:* ${formatCurrency(total)}\n` +
+            `👤 *Cliente:* ${customerName}\n\n` +
+            `Como posso prosseguir com o pagamento e envio?`;
+
+        const phone = '5579998350404';
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+        showToast('Redirecionando para o WhatsApp da Nisa...');
+        window.open(url, '_blank');
     });
 
     // Carrossel de arrastar da Capa no Celular (1 foto vertical por vez)
