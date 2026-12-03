@@ -557,6 +557,16 @@ ul {
     background-color: var(--highlight);
 }
 
+.product-badge.sold-out {
+    background-color: #6B635E;
+    color: #FFFFFF;
+}
+
+.product-card.sold-out .product-image-box img.main-photo {
+    opacity: 0.72;
+    filter: grayscale(25%);
+}
+
 /* Botões na imagem (Virar Frente/Costas e Ver Detalhes) */
 .image-actions {
     position: absolute;
@@ -766,6 +776,19 @@ ul {
 
 .add-to-cart-btn:active {
     transform: scale(0.98);
+}
+
+.add-to-cart-btn.sold-out-btn,
+.add-to-cart-btn:disabled {
+    background-color: #C4BCB5;
+    color: #FFFFFF;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.add-to-cart-btn.sold-out-btn:hover,
+.add-to-cart-btn:disabled:hover {
+    background-color: #C4BCB5;
 }
 
 /* ================= SACOLA LATERAL (CART DRAWER) ================= */

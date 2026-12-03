@@ -78,7 +78,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/macacao-longo/azul-frente.jpg',
                 back: 'img/macacao-longo/azul-costas.jpg',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -86,7 +86,7 @@ const PRODUCTS = [
                 hex: '#4A1E1B',
                 front: 'img/macacao-longo/marrom-frente.jpg',
                 back: 'img/macacao-longo/marrom-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -337,6 +337,17 @@ PRODUCTS.forEach(p => {
     };
 });
 
+// Helper para verificar se uma cor está totalmente esgotada
+function isColorSoldOut(color, allSizes) {
+    if (!color.stock) return false;
+    return allSizes.every(s => (color.stock[s] || 0) <= 0);
+}
+
+// Helper para verificar se o produto inteiro está esgotado em todas as cores
+function isProductSoldOut(product) {
+    return product.colors.every(c => isColorSoldOut(c, product.sizes));
+}
+
 // Helper para obter tamanhos disponíveis em estoque para uma cor
 function getAvailableSizesForColor(color, allSizes) {
     if (!color.stock) return allSizes;
@@ -345,7 +356,8 @@ function getAvailableSizesForColor(color, allSizes) {
 }
 
 // Helper para obter texto amigável de estoque
-function getStockNoticeText(color, currentSize) {
+function getStockNoticeText(color, currentSize, allSizes) {
+    if (allSizes && isColorSoldOut(color, allSizes)) return 'Esgotado nesta cor';
     if (color.badgeNotice) return color.badgeNotice;
     if (color.stock && currentSize) {
         const qty = color.stock[currentSize] || 0;
@@ -371,12 +383,21 @@ function normalizeSearchText(str) {
         .trim();
 }
 
-// Carregar sacola do localStorage
+// Carregar sacola do localStorage (removendo itens que esgotaram)
 function loadCart() {
     try {
         const saved = localStorage.getItem('nisa_cart_v1');
         if (saved) {
-            cart = JSON.parse(saved);
+            const parsed = JSON.parse(saved);
+            cart = parsed.filter(item => {
+                const prod = PRODUCTS.find(p => p.id === item.productId);
+                if (!prod) return false;
+                const col = prod.colors.find(c => c.name === item.color);
+                if (!col) return false;
+                if (col.stock && (col.stock[item.size] || 0) <= 0) return false;
+                return true;
+            });
+            if (cart.length !== parsed.length) saveCart();
         }
     } catch (e) {
         cart = [];
@@ -447,9 +468,14 @@ function renderCatalog() {
         const currentPrice = activeColor.price || product.price;
         const installmentValue = formatCurrency(currentPrice / 3);
 
-        const badgeHTML = product.badge
-            ? `<span class="product-badge ${product.badgeType === 'rose' ? 'rose' : ''}">${product.badge}</span>`
-            : '';
+        const productSoldOut = isProductSoldOut(product);
+        const colorSoldOut = isColorSoldOut(activeColor, product.sizes);
+
+        const badgeHTML = productSoldOut
+            ? `<span class="product-badge sold-out">Esgotado</span>`
+            : (product.badge
+                ? `<span class="product-badge ${product.badgeType === 'rose' ? 'rose' : ''}">${product.badge}</span>`
+                : '');
 
         const swatchesHTML = product.colors.map((c, idx) => `
             <button
@@ -475,11 +501,11 @@ function renderCatalog() {
             `;
         }).join('');
 
-        const stockNotice = getStockNoticeText(activeColor, state.size);
+        const stockNotice = productSoldOut ? 'Esgotado em todas as cores' : getStockNoticeText(activeColor, state.size, product.sizes);
         const secondLabel = activeColor.altLabel || 'COSTAS';
 
         return `
-            <article class="product-card" data-product-id="${product.id}">
+            <article class="product-card ${productSoldOut ? 'sold-out' : ''}" data-product-id="${product.id}">
                 <div class="product-image-box" onclick="openProductModal('${product.id}')">
                     ${badgeHTML}
                     <img
@@ -542,9 +568,9 @@ function renderCatalog() {
                         <span class="product-stock-tag" id="stock-tag-${product.id}">${stockNotice}</span>
                     </div>
 
-                    <button type="button" class="add-to-cart-btn" id="add-btn-${product.id}" onclick="addProductToCart('${product.id}')">
-                        <i class="ph ph-shopping-bag"></i>
-                        <span>ADICIONAR À SACOLA</span>
+                    <button type="button" class="add-to-cart-btn ${colorSoldOut ? 'sold-out-btn' : ''}" id="add-btn-${product.id}" ${colorSoldOut ? 'disabled' : ''} onclick="addProductToCart('${product.id}')">
+                        <i class="ph ${colorSoldOut ? 'ph-prohibit' : 'ph-shopping-bag'}"></i>
+                        <span>${colorSoldOut ? 'ESGOTADO' : 'ADICIONAR À SACOLA'}</span>
                     </button>
                 </div>
             </article>
@@ -613,7 +639,20 @@ window.selectProductColor = function(productId, colorIndex) {
     }
 
     if (stockTagEl) {
-        stockTagEl.textContent = getStockNoticeText(activeColor, cardSelections[productId].size);
+        const productSoldOut = isProductSoldOut(product);
+        stockTagEl.textContent = productSoldOut
+            ? 'Esgotado em todas as cores'
+            : getStockNoticeText(activeColor, cardSelections[productId].size, product.sizes);
+    }
+
+    const addBtn = document.getElementById(`add-btn-${productId}`);
+    if (addBtn) {
+        const colorSoldOut = isColorSoldOut(activeColor, product.sizes);
+        addBtn.disabled = colorSoldOut;
+        addBtn.classList.toggle('sold-out-btn', colorSoldOut);
+        addBtn.innerHTML = colorSoldOut
+            ? `<i class="ph ph-prohibit"></i><span>ESGOTADO</span>`
+            : `<i class="ph ph-shopping-bag"></i><span>ADICIONAR À SACOLA</span>`;
     }
 };
 
@@ -861,7 +900,9 @@ window.openProductModal = function(productId) {
         `;
     }).join('');
 
-    const stockNotice = getStockNoticeText(activeColor, state.size);
+    const productSoldOut = isProductSoldOut(product);
+    const colorSoldOut = isColorSoldOut(activeColor, product.sizes);
+    const stockNotice = productSoldOut ? 'Esgotado em todas as cores' : getStockNoticeText(activeColor, state.size, product.sizes);
 
     modalContent.innerHTML = `
         <div class="modal-gallery">
@@ -901,9 +942,9 @@ window.openProductModal = function(productId) {
                 <span class="product-stock-tag">${stockNotice}</span>
             </div>
 
-            <button type="button" class="add-to-cart-btn" onclick="addProductToCart('${product.id}'); closeProductModal(); openCart();">
-                <i class="ph ph-shopping-bag"></i>
-                <span>ADICIONAR E VER SACOLA</span>
+            <button type="button" class="add-to-cart-btn ${colorSoldOut ? 'sold-out-btn' : ''}" ${colorSoldOut ? 'disabled' : ''} onclick="addProductToCart('${product.id}'); closeProductModal(); openCart();">
+                <i class="ph ${colorSoldOut ? 'ph-prohibit' : 'ph-shopping-bag'}"></i>
+                <span>${colorSoldOut ? 'PRODUTO ESGOTADO' : 'ADICIONAR E VER SACOLA'}</span>
             </button>
         </div>
     `;
