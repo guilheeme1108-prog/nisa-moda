@@ -1071,7 +1071,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `👤 *Cliente:* ${customerName}\n\n` +
             `Como posso prosseguir com o pagamento e envio?`;
 
-        const phone = '5579998350404';
+        const phone = '5579999873947';
         const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
         showToast('Redirecionando para o WhatsApp da Nisa...');
