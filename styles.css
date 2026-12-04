@@ -698,6 +698,21 @@ ul {
     transform: scale(1.1);
 }
 
+.color-swatch.sold-out-swatch {
+    opacity: 0.4;
+}
+
+.color-swatch.sold-out-swatch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    right: -2px;
+    height: 1.5px;
+    background-color: var(--text-main);
+    transform: rotate(-45deg);
+}
+
 /* Seletor de Tamanhos */
 .size-pills {
     display: flex;

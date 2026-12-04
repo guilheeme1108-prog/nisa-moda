@@ -24,7 +24,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/macacao-duo/azul-frente.jpg',
                 back: 'img/macacao-duo/azul-costas.jpg',
-                stock: { P: 1, M: 2, G: 1 },
+                stock: { P: 1, G: 1 },
                 extraPhotos: []
             },
             {
@@ -41,7 +41,7 @@ const PRODUCTS = [
                 front: 'img/macacao-duo/em-pe.jpg',
                 back: 'img/macacao-duo/sentada-1.jpg',
                 altLabel: 'FOTO 2',
-                stock: { P: 1, M: 2, G: 1 },
+                stock: { P: 1, G: 1 },
                 extraPhotos: [
                     'img/macacao-duo/sentadas-2.jpg'
                 ]
@@ -53,7 +53,7 @@ const PRODUCTS = [
                 front: 'img/macacao-duo/em-pe.jpg',
                 back: 'img/macacao-duo/sentada-1.jpg',
                 altLabel: 'FOTO 2',
-                stock: { M: 1, G: 1 },
+                stock: { G: 1 },
                 extraPhotos: [
                     'img/macacao-duo/sentadas-2.jpg'
                 ]
@@ -133,7 +133,7 @@ const PRODUCTS = [
                 hex: '#F3EA92',
                 front: 'img/conjunto-corrida/amarelo-frente.jpg',
                 back: 'img/conjunto-corrida/amarelo-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -151,7 +151,7 @@ const PRODUCTS = [
                 front: 'img/conjunto-corrida/dupla-1.jpg',
                 back: 'img/conjunto-corrida/dupla-2.jpg',
                 altLabel: 'FOTO 2',
-                stock: { M: 1, G: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -174,7 +174,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/conjunto-com-bolso/azul-frente.jpg',
                 back: 'img/conjunto-com-bolso/azul-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: [
                     'img/short-com-bolso-lateral/frente-lateral.jpg'
                 ]
@@ -185,7 +185,7 @@ const PRODUCTS = [
                 front: 'img/conjunto-com-bolso/bege-frente.jpg',
                 back: null,
                 focalPoint: 'center 50%',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -324,14 +324,16 @@ let cart = [];
 let currentCategory = 'todos';
 let searchQuery = '';
 
-// Inicializa estado padrão de cada produto
+// Inicializa estado padrão de cada produto (priorizando a primeira cor disponível)
 PRODUCTS.forEach(p => {
-    const firstColor = p.colors[0];
+    const firstAvailableIdx = p.colors.findIndex(c => !isColorSoldOut(c, p.sizes));
+    const initialColorIndex = firstAvailableIdx !== -1 ? firstAvailableIdx : 0;
+    const firstColor = p.colors[initialColorIndex];
     const availableSizes = getAvailableSizesForColor(firstColor, p.sizes);
     const initialSize = availableSizes[0] || p.sizes[0];
 
     cardSelections[p.id] = {
-        colorIndex: 0,
+        colorIndex: initialColorIndex,
         size: initialSize,
         view: 'front' // 'front' | 'back'
     };
@@ -477,16 +479,19 @@ function renderCatalog() {
                 ? `<span class="product-badge ${product.badgeType === 'rose' ? 'rose' : ''}">${product.badge}</span>`
                 : '');
 
-        const swatchesHTML = product.colors.map((c, idx) => `
+        const swatchesHTML = product.colors.map((c, idx) => {
+            const swatchSoldOut = isColorSoldOut(c, product.sizes);
+            return `
             <button
                 type="button"
-                class="color-swatch ${idx === state.colorIndex ? 'active' : ''}"
+                class="color-swatch ${idx === state.colorIndex ? 'active' : ''} ${swatchSoldOut ? 'sold-out-swatch' : ''}"
                 style="background: ${c.hex};"
-                title="${c.name}"
-                aria-label="Cor ${c.name}"
+                title="${c.name}${swatchSoldOut ? ' (Esgotado)' : ''}"
+                aria-label="Cor ${c.name}${swatchSoldOut ? ' - Esgotado' : ''}"
                 onclick="selectProductColor('${product.id}', ${idx})"
             ></button>
-        `).join('');
+        `;
+        }).join('');
 
         const sizesHTML = product.sizes.map(s => {
             const hasStock = !activeColor.stock || (activeColor.stock[s] || 0) > 0;
@@ -877,15 +882,18 @@ window.openProductModal = function(productId) {
 
     const currentPrice = activeColor.price || product.price;
 
-    const swatchesHTML = product.colors.map((c, idx) => `
+    const swatchesHTML = product.colors.map((c, idx) => {
+        const swatchSoldOut = isColorSoldOut(c, product.sizes);
+        return `
         <button
             type="button"
-            class="color-swatch ${idx === state.colorIndex ? 'active' : ''}"
+            class="color-swatch ${idx === state.colorIndex ? 'active' : ''} ${swatchSoldOut ? 'sold-out-swatch' : ''}"
             style="background: ${c.hex};"
-            title="${c.name}"
+            title="${c.name}${swatchSoldOut ? ' (Esgotado)' : ''}"
             onclick="selectProductColor('${product.id}', ${idx}); openProductModal('${product.id}')"
         ></button>
-    `).join('');
+    `;
+    }).join('');
 
     const sizesHTML = product.sizes.map(s => {
         const hasStock = !activeColor.stock || (activeColor.stock[s] || 0) > 0;
