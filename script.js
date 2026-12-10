@@ -24,7 +24,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/macacao-duo/azul-frente.jpg',
                 back: 'img/macacao-duo/azul-costas.jpg',
-                stock: { P: 1, G: 1 },
+                stock: { P: 1, M: 2 },
                 extraPhotos: []
             },
             {
@@ -32,7 +32,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/macacao-duo/preto-frente.jpg',
                 back: 'img/macacao-duo/preto-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: { M: 1 },
                 extraPhotos: []
             },
             {
@@ -41,7 +41,7 @@ const PRODUCTS = [
                 front: 'img/macacao-duo/em-pe.jpg',
                 back: 'img/macacao-duo/sentada-1.jpg',
                 altLabel: 'FOTO 2',
-                stock: { P: 1, G: 1 },
+                stock: {},
                 extraPhotos: [
                     'img/macacao-duo/sentadas-2.jpg'
                 ]
@@ -53,7 +53,7 @@ const PRODUCTS = [
                 front: 'img/macacao-duo/em-pe.jpg',
                 back: 'img/macacao-duo/sentada-1.jpg',
                 altLabel: 'FOTO 2',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: [
                     'img/macacao-duo/sentadas-2.jpg'
                 ]
@@ -109,7 +109,7 @@ const PRODUCTS = [
                 hex: '#9BB7D4',
                 front: 'img/conjunto-corrida/azul-frente.jpg',
                 back: 'img/conjunto-corrida/azul-costas.jpg',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -117,7 +117,7 @@ const PRODUCTS = [
                 hex: '#F2B8C6',
                 front: 'img/conjunto-corrida/rosa-frente.jpg',
                 back: null,
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -125,7 +125,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/conjunto-corrida/preto-frente.jpg',
                 back: null,
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -141,7 +141,7 @@ const PRODUCTS = [
                 hex: '#5C3327',
                 front: 'img/conjunto-corrida/marrom-frente.jpg',
                 back: 'img/conjunto-corrida/marrom-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -220,7 +220,7 @@ const PRODUCTS = [
                 front: 'img/blusa-dry-fit/longe.jpg',
                 back: 'img/blusa-dry-fit/frente.jpg',
                 altLabel: 'DETALHE',
-                stock: { M: 1, G: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -229,7 +229,7 @@ const PRODUCTS = [
                 front: 'img/blusa-dry-fit/azul-frente.jpg',
                 back: null,
                 focalPoint: 'center 50%',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -253,7 +253,7 @@ const PRODUCTS = [
                 front: 'img/blusa-dry-fit/marrom-frente.jpg',
                 back: null,
                 focalPoint: 'center 50%',
-                stock: { PLUS: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -263,7 +263,7 @@ const PRODUCTS = [
                 back: 'img/blusa-dry-fit/frente.jpg',
                 altLabel: 'DETALHE',
                 focalPoint: 'center 70%',
-                stock: { PLUS: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -286,7 +286,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/top-frente-u/preto-frente.jpg',
                 back: 'img/top-frente-u/preto-costas.jpg',
-                stock: { U: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -294,7 +294,7 @@ const PRODUCTS = [
                 hex: '#163372',
                 front: 'img/top-frente-u/azul-frente.jpg',
                 back: 'img/top-frente-u/azul-costas.jpg',
-                stock: { U: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -302,7 +302,7 @@ const PRODUCTS = [
                 hex: '#844631',
                 front: 'img/top-frente-u/marrom-claro-frente.jpg',
                 back: 'img/top-frente-u/marrom-claro-costas.jpg',
-                stock: { U: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -310,7 +310,7 @@ const PRODUCTS = [
                 hex: '#5E2421',
                 front: 'img/top-frente-u/marrom-escuro-frente.jpg',
                 back: 'img/top-frente-u/marrom-escuro-costas.jpg',
-                stock: { U: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -462,6 +462,9 @@ function renderCatalog() {
         `;
         return;
     }
+
+    // Exibe primeiro as peças com estoque disponível
+    filtered.sort((a, b) => Number(isProductSoldOut(a)) - Number(isProductSoldOut(b)));
 
     grid.innerHTML = filtered.map(product => {
         const state = cardSelections[product.id];
