@@ -218,7 +218,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/macacao-duo/preto-frente.jpg',
                 back: 'img/macacao-duo/preto-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
