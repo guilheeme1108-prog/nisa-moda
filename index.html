@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nisa | Moda Fitness Feminina</title>
     <link rel="icon" href="favicon.jpg" type="image/jpeg">
-    <link rel="stylesheet" href="styles.css?v=20261215b">
+    <link rel="stylesheet" href="styles.css?v=20261215c">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,11 +69,26 @@
             </div>
             
             <div class="hero-right">
-                <div class="hero-image-wrapper">
-                    <picture>
-                        <source type="image/webp" srcset="img/foto-capa.webp?v=3">
-                        <img src="img/foto-capa.png?v=3" alt="Modelos vestindo Macaquinho Duo Nisa" class="hero-img" fetchpriority="high">
-                    </picture>
+                <div class="hero-slideshow" id="hero-slideshow" aria-label="Nova Coleção Nisa">
+                    <div class="hero-slot" id="hero-slot-1" role="button" tabindex="0" aria-label="Ver peça em destaque">
+                        <img src="img/conjunto-3-pecas/off-white-frente.jpg" alt="Conjunto 3 Peças - Off White" class="hero-slide-img active" fetchpriority="high" style="object-position: center 22%;">
+                        <img src="img/conjunto-3-pecas/off-white-frente.jpg" alt="" class="hero-slide-img" style="object-position: center 22%;">
+                        <span class="hero-slide-caption">Conjunto 3 Peças &middot; Off White</span>
+                    </div>
+                    <div class="hero-slot hero-slot-secondary" id="hero-slot-2" role="button" tabindex="0" aria-label="Ver peça em destaque">
+                        <img src="img/conjunto-flare/terracota-frente.jpg" alt="Conjunto Flare - Terracota" class="hero-slide-img active" fetchpriority="high" style="object-position: center 22%;">
+                        <img src="img/conjunto-flare/terracota-frente.jpg" alt="" class="hero-slide-img" style="object-position: center 22%;">
+                        <span class="hero-slide-caption">Conjunto Flare &middot; Terracota</span>
+                    </div>
+                </div>
+                <div class="hero-slide-controls">
+                    <button type="button" class="hero-nav-btn" id="hero-prev-btn" aria-label="Foto anterior">
+                        <i class="ph ph-caret-left"></i>
+                    </button>
+                    <span class="hero-slide-counter" id="hero-slide-counter">01 / 13</span>
+                    <button type="button" class="hero-nav-btn" id="hero-next-btn" aria-label="Próxima foto">
+                        <i class="ph ph-caret-right"></i>
+                    </button>
                 </div>
             </div>
         </section>
@@ -341,6 +356,6 @@
         <span id="toast-message">Peça adicionada à sacola!</span>
     </div>
 
-    <script src="script.js?v=20261215b"></script></script></script></script></script>
+    <script src="script.js?v=20261215c"></script></script></script></script></script>
 </body>
 </html>

@@ -1275,24 +1275,129 @@ document.addEventListener('DOMContentLoaded', () => {
         window.open(url, '_blank');
     });
 
-    // Carrossel de arrastar da Capa no Celular (1 foto vertical por vez)
-    const heroGrid = document.getElementById('hero-editorial-grid');
-    const heroDots = document.querySelectorAll('#hero-carousel-dots .hero-dot');
-    if (heroGrid && heroDots.length > 0) {
-        heroGrid.addEventListener('scroll', () => {
-            const slideWidth = heroGrid.clientWidth;
-            if (slideWidth <= 0) return;
-            const activeIdx = Math.round(heroGrid.scrollLeft / slideWidth);
-            heroDots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === activeIdx);
-            });
-        }, { passive: true });
+    // Slideshow rotativo da Nova Coleção na Capa (Desktop: 2 fotos lado a lado | Mobile: 1 foto por vez)
+    const HERO_SLIDES = [
+        { src: 'img/conjunto-3-pecas/off-white-frente.jpg', label: 'Conjunto 3 Peças · Off White', productId: 'conjunto-3-pecas', colorIdx: 0, pos: 'center 22%' },
+        { src: 'img/conjunto-flare/terracota-frente.jpg', label: 'Conjunto Flare · Terracota', productId: 'conjunto-flare', colorIdx: 1, pos: 'center 22%' },
+        { src: 'img/conjunto-body/marsala-frente.jpg', label: 'Conjunto Body · Marsala', productId: 'conjunto-body', colorIdx: 0, pos: 'center 22%' },
+        { src: 'img/conjunto-calca/azul-frente.jpg', label: 'Conjunto Calça · Azul Bebê', productId: 'conjunto-calca', colorIdx: 3, pos: 'center 22%' },
+        { src: 'img/casaquinho/preto-frente.jpg', label: 'Casaquinho Nisa · Preto', productId: 'casaquinho-nisa', colorIdx: 1, pos: 'center 20%' },
+        { src: 'img/conjunto-calca/rosa-frente.jpg', label: 'Conjunto Calça · Rosa', productId: 'conjunto-calca', colorIdx: 0, pos: 'center 22%' },
+        { src: 'img/conjunto-flare/azul-frente.jpg', label: 'Conjunto Flare · Azul', productId: 'conjunto-flare', colorIdx: 2, pos: 'center 22%' },
+        { src: 'img/conjunto-3-pecas/preto-frente.jpg', label: 'Conjunto 3 Peças · Preto', productId: 'conjunto-3-pecas', colorIdx: 1, pos: 'center 22%' },
+        { src: 'img/conjunto-calca/marrom-frente.jpg', label: 'Conjunto Calça · Marrom', productId: 'conjunto-calca', colorIdx: 1, pos: 'center 22%' },
+        { src: 'img/casaquinho/off-white-frente.jpg', label: 'Casaquinho Nisa · Branco', productId: 'casaquinho-nisa', colorIdx: 0, pos: 'center 25%' },
+        { src: 'img/conjunto-body/preto-frente.jpg', label: 'Conjunto Body · Preto', productId: 'conjunto-body', colorIdx: 1, pos: 'center 22%' },
+        { src: 'img/conjunto-calca/acai-frente.jpg', label: 'Conjunto Calça · Roxo', productId: 'conjunto-calca', colorIdx: 2, pos: 'center 22%' },
+        { src: 'img/conjunto-flare/preto-frente.jpg', label: 'Conjunto Flare · Preto', productId: 'conjunto-flare', colorIdx: 0, pos: 'center 22%' }
+    ];
 
-        heroDots.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-                const slideWidth = heroGrid.clientWidth;
-                heroGrid.scrollTo({ left: slideWidth * idx, behavior: 'smooth' });
+    const heroSlideshow = document.getElementById('hero-slideshow');
+    const slot1 = document.getElementById('hero-slot-1');
+    const slot2 = document.getElementById('hero-slot-2');
+    const heroCounter = document.getElementById('hero-slide-counter');
+    const heroPrevBtn = document.getElementById('hero-prev-btn');
+    const heroNextBtn = document.getElementById('hero-next-btn');
+
+    if (heroSlideshow && slot1 && HERO_SLIDES.length > 0) {
+        let heroIndex = 0;
+        let heroTimer = null;
+
+        const updateSlot = (slotEl, slide) => {
+            if (!slotEl || !slide) return;
+            const imgs = slotEl.querySelectorAll('.hero-slide-img');
+            const caption = slotEl.querySelector('.hero-slide-caption');
+            const currentImg = imgs[0].classList.contains('active') ? imgs[0] : imgs[1];
+            const nextImg = currentImg === imgs[0] ? imgs[1] : imgs[0];
+
+            nextImg.src = slide.src;
+            nextImg.alt = slide.label;
+            nextImg.style.objectPosition = slide.pos || 'center 22%';
+            nextImg.classList.add('active');
+            currentImg.classList.remove('active');
+
+            if (caption) caption.textContent = slide.label;
+            slotEl.dataset.productId = slide.productId;
+            slotEl.dataset.colorIdx = slide.colorIdx;
+        };
+
+        const renderHeroIndex = (idx) => {
+            heroIndex = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+            const slide1 = HERO_SLIDES[heroIndex];
+            const slide2 = HERO_SLIDES[(heroIndex + 1) % HERO_SLIDES.length];
+            updateSlot(slot1, slide1);
+            updateSlot(slot2, slide2);
+            if (heroCounter) {
+                const num = String(heroIndex + 1).padStart(2, '0');
+                const total = String(HERO_SLIDES.length).padStart(2, '0');
+                heroCounter.textContent = `${num} / ${total}`;
+            }
+        };
+
+        const openSlotProduct = (slotEl) => {
+            const productId = slotEl?.dataset.productId;
+            const colorIdx = Number(slotEl?.dataset.colorIdx);
+            if (productId) {
+                if (!Number.isNaN(colorIdx)) selectProductColor(productId, colorIdx);
+                openProductModal(productId);
+            }
+        };
+
+        const startAutoplay = () => {
+            clearInterval(heroTimer);
+            heroTimer = setInterval(() => renderHeroIndex(heroIndex + 1), 3800);
+        };
+
+        const stopAutoplay = () => clearInterval(heroTimer);
+
+        // Inicializa dados dos slots
+        slot1.dataset.productId = HERO_SLIDES[0].productId;
+        slot1.dataset.colorIdx = HERO_SLIDES[0].colorIdx;
+        if (slot2) {
+            slot2.dataset.productId = HERO_SLIDES[1].productId;
+            slot2.dataset.colorIdx = HERO_SLIDES[1].colorIdx;
+        }
+
+        [slot1, slot2].forEach(slot => {
+            if (!slot) return;
+            slot.addEventListener('click', () => openSlotProduct(slot));
+            slot.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openSlotProduct(slot);
+                }
             });
         });
+
+        heroPrevBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderHeroIndex(heroIndex - 1);
+            startAutoplay();
+        });
+
+        heroNextBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            renderHeroIndex(heroIndex + 1);
+            startAutoplay();
+        });
+
+        heroSlideshow.addEventListener('mouseenter', stopAutoplay);
+        heroSlideshow.addEventListener('mouseleave', startAutoplay);
+
+        // Suporte a arrastar (swipe) no celular
+        let touchStartX = 0;
+        heroSlideshow.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            stopAutoplay();
+        }, { passive: true });
+        heroSlideshow.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(deltaX) > 40) {
+                renderHeroIndex(deltaX < 0 ? heroIndex + 1 : heroIndex - 1);
+            }
+            startAutoplay();
+        }, { passive: true });
+
+        startAutoplay();
     }
 });
