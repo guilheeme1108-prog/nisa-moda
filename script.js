@@ -8,6 +8,192 @@
 
 const PRODUCTS = [
     {
+        id: 'conjunto-3-pecas',
+        name: 'Conjunto 3 Peças',
+        category: 'conjuntos',
+        categoryLabel: 'Conjuntos',
+        price: 70.00,
+        badge: 'Lançamento',
+        badgeType: 'rose',
+        focalPoint: 'center 62%',
+        description: 'Conjunto fitness completo de 3 peças com top frente única, faixa e short confortável de cós alto. Versatilidade e estilo para todos os treinos.',
+        sizes: ['P', 'M', 'G'],
+        colors: [
+            {
+                name: 'Off White',
+                hex: '#F3EFE6',
+                front: 'img/conjunto-3-pecas/off-white-frente.jpg',
+                back: 'img/conjunto-3-pecas/off-white-costas.jpg',
+                stock: { G: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Preto',
+                hex: '#171717',
+                front: 'img/conjunto-3-pecas/preto-frente.jpg',
+                back: 'img/conjunto-3-pecas/preto-costas.jpg',
+                stock: { M: 1, G: 1 },
+                extraPhotos: []
+            }
+        ],
+        extraPhotos: []
+    },
+    {
+        id: 'conjunto-body',
+        name: 'Conjunto Body',
+        category: 'conjuntos',
+        categoryLabel: 'Conjuntos',
+        price: 75.00,
+        badge: 'Lançamento',
+        badgeType: 'rose',
+        focalPoint: 'center 65%',
+        description: 'Conjunto moderno com body de modelagem anatômica e short soltinho de cintura alta. Caimento impecável, conforto absoluto e detalhe exclusivo no recorte.',
+        sizes: ['P', 'M', 'G'],
+        colors: [
+            {
+                name: 'Marsala',
+                hex: '#6B1D26',
+                front: 'img/conjunto-body/marsala-frente.jpg',
+                back: 'img/conjunto-body/marsala-costas.jpg',
+                stock: { M: 1, G: 1 },
+                extraPhotos: [
+                    'img/conjunto-body/marsala-detalhe.jpg'
+                ]
+            },
+            {
+                name: 'Preto',
+                hex: '#171717',
+                front: 'img/conjunto-body/preto-frente.jpg',
+                back: 'img/conjunto-body/preto-costas.jpg',
+                stock: { M: 1 },
+                extraPhotos: [
+                    'img/conjunto-body/preto-detalhe.jpg'
+                ]
+            }
+        ],
+        extraPhotos: []
+    },
+    {
+        id: 'conjunto-calca',
+        name: 'Conjunto Calça',
+        category: 'conjuntos',
+        categoryLabel: 'Conjuntos',
+        price: 70.00,
+        badge: 'Lançamento',
+        badgeType: 'rose',
+        focalPoint: 'center 68%',
+        description: 'Conjunto de top com ótima sustentação e calça legging de cós alto que modela o corpo com zero transparência e toque macio.',
+        sizes: ['P', 'M', 'G'],
+        colors: [
+            {
+                name: 'Rosa',
+                hex: '#C96B72',
+                front: 'img/conjunto-calca/rosa-frente.jpg',
+                back: 'img/conjunto-calca/rosa-costas.jpg',
+                stock: { M: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Marrom',
+                hex: '#5A3321',
+                front: 'img/conjunto-calca/marrom-frente.jpg',
+                back: 'img/conjunto-calca/marrom-costas.jpg',
+                stock: { M: 1, G: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Roxo',
+                hex: '#3F136B',
+                front: 'img/conjunto-calca/acai-frente.jpg',
+                back: 'img/conjunto-calca/acai-costas.jpg',
+                stock: { M: 1, G: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Azul Bebê',
+                hex: '#7BAFD4',
+                front: 'img/conjunto-calca/azul-frente.jpg',
+                back: 'img/conjunto-calca/azul-costas.jpg',
+                stock: { M: 1 },
+                extraPhotos: []
+            }
+        ],
+        extraPhotos: []
+    },
+    {
+        id: 'conjunto-flare',
+        name: 'Conjunto Flare',
+        category: 'conjuntos',
+        categoryLabel: 'Conjuntos',
+        price: 80.00,
+        badge: 'Lançamento',
+        badgeType: 'rose',
+        focalPoint: 'center 68%',
+        description: 'Conjunto elegante com calça flare de cintura alta e top frente única. Alonga a silhueta e vai da academia ao dia a dia com sofisticação.',
+        sizes: ['P', 'M', 'G'],
+        colors: [
+            {
+                name: 'Preto',
+                hex: '#171717',
+                front: 'img/conjunto-flare/preto-frente.jpg',
+                back: 'img/conjunto-flare/preto-costas.jpg',
+                stock: { M: 1, G: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Terracota',
+                hex: '#9E3E26',
+                front: 'img/conjunto-flare/terracota-frente.jpg',
+                back: 'img/conjunto-flare/terracota-costas.jpg',
+                stock: { M: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Azul',
+                hex: '#1E60B8',
+                front: 'img/conjunto-flare/azul-frente.jpg',
+                back: 'img/conjunto-flare/azul-costas.jpg',
+                stock: { G: 1 },
+                extraPhotos: []
+            }
+        ],
+        extraPhotos: []
+    },
+    {
+        id: 'casaquinho-nisa',
+        name: 'Casaquinho Nisa',
+        category: 'tops',
+        categoryLabel: 'Tops & Blusas',
+        price: 50.00,
+        badge: 'Lançamento',
+        badgeType: 'rose',
+        focalPoint: 'center 42%',
+        description: 'Casaquinho fitness leve com zíper frontal, recortes anatômicos que valorizam a silhueta e tecido respirável de toque suave.',
+        sizes: ['U'],
+        colors: [
+            {
+                name: 'Branco',
+                hex: '#F3F2EE',
+                front: 'img/casaquinho/off-white-frente.jpg',
+                back: null,
+                focalPoint: 'center 35%',
+                stock: { U: 1 },
+                extraPhotos: []
+            },
+            {
+                name: 'Preto',
+                hex: '#171717',
+                front: 'img/casaquinho/preto-frente.jpg',
+                back: 'img/casaquinho/preto-detalhe.jpg',
+                altLabel: 'DETALHE',
+                focalPoint: 'center 42%',
+                stock: { U: 2 },
+                extraPhotos: []
+            }
+        ],
+        extraPhotos: []
+    },
+    {
         id: 'macacao-duo',
         name: 'Macaquinho Duo',
         category: 'macacoes',
