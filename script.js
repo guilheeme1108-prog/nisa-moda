@@ -24,7 +24,7 @@ const PRODUCTS = [
                 hex: '#F3EFE6',
                 front: 'img/conjunto-3-pecas/off-white-frente.jpg',
                 back: 'img/conjunto-3-pecas/off-white-costas.jpg',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -32,7 +32,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/conjunto-3-pecas/preto-frente.jpg',
                 back: 'img/conjunto-3-pecas/preto-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -90,7 +90,7 @@ const PRODUCTS = [
                 hex: '#C96B72',
                 front: 'img/conjunto-calca/rosa-frente.jpg',
                 back: 'img/conjunto-calca/rosa-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -153,7 +153,7 @@ const PRODUCTS = [
                 hex: '#1E60B8',
                 front: 'img/conjunto-flare/azul-frente.jpg',
                 back: 'img/conjunto-flare/azul-costas.jpg',
-                stock: { G: 1 },
+                stock: {},
                 extraPhotos: []
             }
         ],
@@ -177,7 +177,7 @@ const PRODUCTS = [
                 front: 'img/casaquinho/off-white-frente.jpg',
                 back: null,
                 focalPoint: 'center 35%',
-                stock: { U: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -210,7 +210,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/macacao-duo/azul-frente.jpg',
                 back: 'img/macacao-duo/azul-costas.jpg',
-                stock: { P: 1, M: 2 },
+                stock: { P: 1 },
                 extraPhotos: []
             },
             {
