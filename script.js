@@ -55,7 +55,7 @@ const PRODUCTS = [
                 hex: '#6B1D26',
                 front: 'img/conjunto-body/marsala-frente.jpg',
                 back: 'img/conjunto-body/marsala-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: { G: 1 },
                 extraPhotos: [
                     'img/conjunto-body/marsala-detalhe.jpg'
                 ]
@@ -137,7 +137,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/conjunto-flare/preto-frente.jpg',
                 back: 'img/conjunto-flare/preto-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: { G: 1 },
                 extraPhotos: []
             },
             {
@@ -145,7 +145,7 @@ const PRODUCTS = [
                 hex: '#9E3E26',
                 front: 'img/conjunto-flare/terracota-frente.jpg',
                 back: 'img/conjunto-flare/terracota-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
