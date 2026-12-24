@@ -106,7 +106,7 @@ const PRODUCTS = [
                 hex: '#3F136B',
                 front: 'img/conjunto-calca/acai-frente.jpg',
                 back: 'img/conjunto-calca/acai-costas.jpg',
-                stock: { G: 1 },
+                stock: { M: 1 },
                 extraPhotos: []
             },
             {
