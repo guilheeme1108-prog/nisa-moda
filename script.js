@@ -55,7 +55,7 @@ const PRODUCTS = [
                 hex: '#6B1D26',
                 front: 'img/conjunto-body/marsala-frente.jpg',
                 back: 'img/conjunto-body/marsala-costas.jpg',
-                stock: { M: 1, G: 1 },
+                stock: {},
                 extraPhotos: [
                     'img/conjunto-body/marsala-detalhe.jpg'
                 ]
@@ -65,7 +65,7 @@ const PRODUCTS = [
                 hex: '#171717',
                 front: 'img/conjunto-body/preto-frente.jpg',
                 back: 'img/conjunto-body/preto-costas.jpg',
-                stock: {},
+                stock: { M: 1 },
                 extraPhotos: [
                     'img/conjunto-body/preto-detalhe.jpg'
                 ]
@@ -106,7 +106,7 @@ const PRODUCTS = [
                 hex: '#3F136B',
                 front: 'img/conjunto-calca/acai-frente.jpg',
                 back: 'img/conjunto-calca/acai-costas.jpg',
-                stock: { M: 1 },
+                stock: {},
                 extraPhotos: []
             },
             {
@@ -210,7 +210,7 @@ const PRODUCTS = [
                 hex: '#122249',
                 front: 'img/macacao-duo/azul-frente.jpg',
                 back: 'img/macacao-duo/azul-costas.jpg',
-                stock: {},
+                stock: { P: 1, M: 1 },
                 extraPhotos: []
             },
             {
